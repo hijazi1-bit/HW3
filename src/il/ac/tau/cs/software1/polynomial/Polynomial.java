@@ -122,7 +122,7 @@ public class Polynomial {
 	 */
 	public double computePolynomial(double x) {
 		double sum =0.0;
-		for(int i =0;i<this.getDegree();i++){
+		for(int i =0;i<this.getDegree()+1;i++){
 			sum+=Math.pow(x, i)*this.getCoefficient(i);
 		}
 		return sum;
