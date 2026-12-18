@@ -121,8 +121,9 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
+		int f = this.getDegree();
 		double sum =0.0;
-		for(int i =0;i<this.getDegree()+1;i++){
+		for(int i =0;i<f+1;i++){
 			sum+=Math.pow(x, i)*this.getCoefficient(i);
 		}
 		return sum;
@@ -136,8 +137,14 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		Polynomial c;
+		int x = this.getDegree();
+		double[]arr = new double[x+1];
+		for(int i=1;i<x+1;i++){
+			arr[i-1]=this.getCoefficient(i)*i;
+		}
+		c= new Polynomial(arr);
+		return c;
 	}
 
 	/*
