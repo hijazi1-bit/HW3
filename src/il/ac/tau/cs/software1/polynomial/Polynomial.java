@@ -108,7 +108,7 @@ public class Polynomial {
 	 */
 	public Polynomial multiply(double a) {
 		Polynomial c ;
-		double [] arr = new double[this.getDegree()];
+		double [] arr = new double[this.getDegree()+1];
 		for (int i = 0;i<arr.length;i++){
 			arr[i]=this.getCoefficient(i);
 			arr[i]*=a;
