@@ -139,7 +139,7 @@ public class Polynomial {
 	public Polynomial getFirstDerivation() {
 		Polynomial c;
 		int x = this.getDegree();
-		double[]arr = new double[x+1];
+		double[]arr = new double[x];
 		for(int i=1;i<x+1;i++){
 			arr[i-1]=this.getCoefficient(i)*i;
 		}
@@ -153,7 +153,13 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
+		Polynomial first;
+		Polynomial sec;
+		first = this.getFirstDerivation();
+		sec= first.getFirstDerivation();
+		if(first.computePolynomial(x)==0 && sec.computePolynomial(x)!=0){
+			return true;
+		}
 		return false;
 	}
 }
