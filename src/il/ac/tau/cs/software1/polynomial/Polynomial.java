@@ -84,8 +84,21 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		Polynomial c;
+		int len=0;
+		
+		if(polynomial.getDegree()>this.getDegree()){
+			len = polynomial.getDegree();
+		}
+		else{
+			len = this.getDegree();
+		}
+		double [] arr = new double[len+1];
+		for(int i=0;i<len+1;i++){
+			arr[i]=this.getCoefficient(i)+polynomial.getCoefficient(i);
+		}
+		c= new Polynomial(arr);
+		return c;
 	}
 
 	/*
@@ -94,8 +107,14 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		Polynomial c ;
+		double [] arr = new double[this.getDegree()];
+		for (int i = 0;i<arr.length;i++){
+			arr[i]=this.getCoefficient(i);
+			arr[i]*=a;
+		}
+		c= new Polynomial(arr);
+		return c;
 	}
 
 	/*
