@@ -139,7 +139,7 @@ public class Polynomial {
 	public Polynomial getFirstDerivation() {
 		Polynomial c;
 		int x = this.getDegree();
-		double[]arr = new double[x];
+		double[]arr = new double[Math.max(1,x)];
 		for(int i=1;i<x+1;i++){
 			arr[i-1]=this.getCoefficient(i)*i;
 		}
