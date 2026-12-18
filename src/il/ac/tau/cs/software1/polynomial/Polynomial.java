@@ -66,11 +66,9 @@ public class Polynomial {
 		if(n>=poly.length){
 			
 			double []array=new double[n+1];
-			for (int i=0;i<n+1;i++){
-				if(poly.length>i){
+			for (int i=0;i<poly.length;i++){
 					array[i]=poly[i];
-				}
-				else{array[i]=0;}
+				
 			}
 			array[n]=c;
 			poly=array;
