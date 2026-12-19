@@ -24,6 +24,14 @@ public class CollectionsExercise {
 		Set<String> allWords = new HashSet<String>();
 		Map<String,Integer>countEach= new HashMap<String,Integer>();;
 		int max;
+
+		List<Map<Character, Set<String>>> copy = new ArrayList<>();
+
+		for (Map<Character, Set<String>> m : mapsList) {
+    		copy.add(new HashMap<>(m));
+			}
+
+		mapsList = copy;
 		
 		for(int i =0;i<mapsList.size();i++){
 			keys.addAll(mapsList.get(i).keySet());
