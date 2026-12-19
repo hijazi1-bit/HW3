@@ -77,6 +77,6 @@ public class CollectionsExercise {
 		return Double.compare(Math.cos((double)a%p), Math.cos(b%p));
 	};
 	Collections.sort(copy,comp);
-		return copy;
+	return copy;
 	}
 }
