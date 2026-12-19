@@ -124,12 +124,13 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		int f = this.getDegree();
-		double sum =0.0;
-		for(int i =0;i<f+1;i++){
-			sum+=Math.pow(x, i)*this.getCoefficient(i);
-		}
-		return sum;
+		double sum = 0.0;
+
+    	for (int i = this.getDegree(); i >= 0; i--) {
+        	sum = sum * x + this.getCoefficient(i);
+    	}
+
+    	return sum;
 	}
 
 	/*
